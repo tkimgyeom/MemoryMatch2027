@@ -167,9 +167,39 @@ struct MemoryMatchView: View {
 
     // Runs each time the player turns over two cards that match.
     // It does nothing yet.
-    func foundPair() {
+    func foundPair() {// 2, 3단계에서 수정한 함수 (위쪽)
+        func foundPair() {
+            message = "Cards matched: \(matchedCount(cards: cards)) of \(cards.count)"
+            if matchedCount(cards: cards) == cards.count {
+                message = "You matched every card in \(moves) moves!"
+            }
+        }
+
+        // 1단계에서 새로 추가한 함수 (아래쪽 - 그대로 유지!)
+        func matchedCount(cards: [Card]) -> Int {
+            var count: Int = 0
+            for card in cards {
+                if card.isMatched {
+                    count += 1
+                }
+            }
+            return count
+        }
 
     }
+    
+    
+    // 1단계에서 새로 추가한 함수 (아래쪽 - 그대로 유지!)
+    func matchedCount(cards: [Card]) -> Int {
+        var count: Int = 0
+        for card in cards {
+            if card.isMatched {
+                count += 1
+            }
+        }
+        return count
+    }
+    
 
     // Runs each time the player turns over two cards that do not match.
     // It does nothing yet.
